@@ -7,6 +7,10 @@ archivos que guardaste en cada módulo.
 > Haz este reto **al final**, cuando ya hayas subido a tu repo `mi-practica-apis`
 > los archivos de los módulos 02 al 08. Si te saltaste algo, el robot te lo va a decir.
 
+> [!TIP]
+> **Antes de mandar tu Pull Request**, revisa que vayas en 10 / 10 con tu Issue
+> [📈 Revisar mi avance](https://github.com/git-master-utn/aprende-apis/issues/new?template=revisar-avance.md&title=Revisar+mi+avance).
+
 ## ✅ Requisitos antes de empezar
 
 Todo se revisa en **tu** repositorio `mi-practica-apis`. Debe ser **público**,

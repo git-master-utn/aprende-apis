@@ -115,6 +115,10 @@ lista de 10 usuarios, cada uno con objetos dentro (`address`, `company`).
 > [!IMPORTANT]
 > `datos/mi-perfil.json` debe ser JSON válido y tener los 6 campos con el tipo correcto.
 
+> [!TIP]
+> **¿Ya quedó bien?** Haz `git push` y comenta `/revisar` en tu Issue de avance.
+> Si todavía no lo tienes, ábrelo aquí: [📈 Revisar mi avance](https://github.com/git-master-utn/aprende-apis/issues/new?template=revisar-avance.md&title=Revisar+mi+avance).
+
 ## ✅ Antes de continuar
 
 - [ ] Conozco los 6 tipos de datos de JSON

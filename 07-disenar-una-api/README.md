@@ -102,6 +102,10 @@ Diseña la API de un sistema que conozcas: una **biblioteca escolar**, la
 > `diseno/mi-api.md` debe tener una tabla de endpoints que use **GET, POST, PUT y
 > DELETE** e indique **al menos dos códigos de estado** distintos.
 
+> [!TIP]
+> **¿Ya quedó bien?** Haz `git push` y comenta `/revisar` en tu Issue de avance.
+> Si todavía no lo tienes, ábrelo aquí: [📈 Revisar mi avance](https://github.com/git-master-utn/aprende-apis/issues/new?template=revisar-avance.md&title=Revisar+mi+avance).
+
 ## ✅ Antes de continuar
 
 - [ ] Sé las reglas para nombrar rutas en REST

@@ -124,6 +124,10 @@ git push
 > [!IMPORTANT]
 > `respuestas/post.json` debe ser la respuesta de tu POST: con `"id": 101` y tu `title`.
 
+> [!TIP]
+> **¿Ya quedó bien?** Haz `git push` y comenta `/revisar` en tu Issue de avance.
+> Si todavía no lo tienes, ábrelo aquí: [📈 Revisar mi avance](https://github.com/git-master-utn/aprende-apis/issues/new?template=revisar-avance.md&title=Revisar+mi+avance).
+
 ## ✅ Antes de continuar
 
 - [ ] Sé qué es un recurso y un endpoint

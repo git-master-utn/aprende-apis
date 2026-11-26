@@ -115,6 +115,10 @@ Para probar APIs sin escribir código y con pruebas automáticas, sigue con el c
 > En la carpeta `codigo/` debe haber un archivo `.py` o `.js` que haga peticiones
 > a JSONPlaceholder o a Postman Echo.
 
+> [!TIP]
+> **¿Ya quedó bien?** Haz `git push` y comenta `/revisar` en tu Issue de avance.
+> Si todavía no lo tienes, ábrelo aquí: [📈 Revisar mi avance](https://github.com/git-master-utn/aprende-apis/issues/new?template=revisar-avance.md&title=Revisar+mi+avance).
+
 ## ✅ Antes de continuar
 
 - [ ] Hice un GET y un POST desde código

@@ -141,6 +141,10 @@ Dentro de tu carpeta `mi-practica-apis`:
 > En tu `mi-practica-apis` deben estar `respuestas/get-post.json` (la publicación
 > en JSON) y `respuestas/404.txt` (con el código `404`).
 
+> [!TIP]
+> **¿Ya quedó bien?** Haz `git push` y comenta `/revisar` en tu Issue de avance.
+> Si todavía no lo tienes, ábrelo aquí: [📈 Revisar mi avance](https://github.com/git-master-utn/aprende-apis/issues/new?template=revisar-avance.md&title=Revisar+mi+avance).
+
 ## ✅ Antes de continuar
 
 - [ ] Mi repo `mi-practica-apis` es público y tiene las carpetas del curso
