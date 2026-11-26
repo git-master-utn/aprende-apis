@@ -61,9 +61,18 @@ Para crear o editar, la petición lleva un **body en JSON**. En curl:
 
 ## ✏️ Ejercicio
 
-Dentro de `mi-practica-apis`:
+💻 En Git Bash, dentro de `~/Downloads/mi-practica-apis`.
 
-**1. Crea el body** en `datos/nueva-publicacion.json`:
+**1. Crea el archivo con el body** `datos/nueva-publicacion.json`:
+
+```bash
+cd datos
+notepad nueva-publicacion.json
+```
+
+Windows pregunta *"¿Desea crear un archivo nuevo?"*: da clic en **Sí**.
+
+📝 Pega esto en el Bloc de notas, guarda con **Ctrl + S** y ciérralo:
 
 ```json
 {
@@ -73,39 +82,46 @@ Dentro de `mi-practica-apis`:
 }
 ```
 
-**2. Crea (POST)** y guarda la respuesta:
+💻 Regresa a la carpeta principal:
 
 ```bash
-curl -s -X POST https://jsonplaceholder.typicode.com/posts \
-  -H "Content-Type: application/json; charset=UTF-8" \
-  -d @datos/nueva-publicacion.json \
-  -o respuestas/post.json
+cd ..
+```
+
+**2. Crea (POST)** y guarda la respuesta. Es un solo comando largo; escríbelo en una línea:
+
+```bash
+curl -s -X POST https://jsonplaceholder.typicode.com/posts -H "Content-Type: application/json; charset=UTF-8" -d @datos/nueva-publicacion.json -o respuestas/post.json
 cat respuestas/post.json
 ```
 
-Debe regresar tu publicación con `"id": 101`: el servidor le asignó un id nuevo.
+✔️ Debe mostrar tu publicación y al final `"id": 101`: el servidor le asignó un id nuevo.
+Si sale `Warning: Couldn't read data from file`, el archivo del paso 1 no se llama
+exactamente `datos/nueva-publicacion.json`.
 
-**3. Reemplaza (PUT)**, solo para practicar:
+**3. Reemplaza (PUT)**, solo para practicar (no se guarda):
 
 ```bash
-curl -s -X PUT https://jsonplaceholder.typicode.com/posts/1 \
-  -H "Content-Type: application/json; charset=UTF-8" \
-  -d '{"id": 1, "title": "Título nuevo", "body": "Texto nuevo", "userId": 1}'
+curl -s -X PUT https://jsonplaceholder.typicode.com/posts/1 -H "Content-Type: application/json; charset=UTF-8" -d '{"id": 1, "title": "Título nuevo", "body": "Texto nuevo", "userId": 1}'
 ```
+
+✔️ Regresa la publicación 1 con el título nuevo.
 
 **4. Cambia una parte (PATCH):**
 
 ```bash
-curl -s -X PATCH https://jsonplaceholder.typicode.com/posts/1 \
-  -H "Content-Type: application/json; charset=UTF-8" \
-  -d '{"title": "Solo cambio el título"}'
+curl -s -X PATCH https://jsonplaceholder.typicode.com/posts/1 -H "Content-Type: application/json; charset=UTF-8" -d '{"title": "Solo cambio el título"}'
 ```
+
+✔️ Regresa la publicación 1 completa, solo con el título cambiado.
 
 **5. Borra (DELETE)** y mira el código:
 
 ```bash
 curl -s -i -X DELETE https://jsonplaceholder.typicode.com/posts/1
 ```
+
+✔️ La primera línea dice `HTTP/2 200` y el body es `{}`.
 
 **6. Sube tus archivos:**
 
@@ -115,9 +131,12 @@ git commit -m "Módulo 04: CRUD con curl"
 git push
 ```
 
+✔️ **Resultado esperado:** 🌐 en tu repo aparecen `datos/nueva-publicacion.json` y
+`respuestas/post.json`.
+
 > [!NOTE]
-> La `\` al final de una línea sirve para seguir el comando en la línea de abajo.
-> También puedes escribirlo todo en una sola línea, sin las `\`.
+> Fíjate en las comillas: el body del PUT y del PATCH va entre comillas **simples**
+> `'...'` por fuera y comillas **dobles** `"..."` por dentro.
 
 ## 🔎 Evidencia para el reto final
 

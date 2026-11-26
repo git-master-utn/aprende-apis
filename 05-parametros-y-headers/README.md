@@ -67,25 +67,47 @@ sequenceDiagram
 
 ## ✏️ Ejercicio
 
-Dentro de `mi-practica-apis`:
+💻 En Git Bash, dentro de `~/Downloads/mi-practica-apis`.
 
-1. **Filtra** las publicaciones del usuario 1 y guárdalas:
-   ```bash
-   curl -s "https://jsonplaceholder.typicode.com/posts?userId=1" -o respuestas/filtro.json
-   ```
-2. **Manda un header propio** con tu usuario de GitHub (cambia `TU-USUARIO`):
-   ```bash
-   curl -s https://postman-echo.com/headers -H "X-Alumno: TU-USUARIO" -o respuestas/headers.json
-   cat respuestas/headers.json
-   ```
-   Busca en la respuesta `"x-alumno": "TU-USUARIO"`.
-3. Prueba sin guardar: `curl -s "https://postman-echo.com/get?nombre=TuNombre&grupo=IRIC911"`.
-4. Sube tus archivos:
-   ```bash
-   git add .
-   git commit -m "Módulo 05: parámetros y headers"
-   git push
-   ```
+**1. Filtra** las publicaciones del usuario 1 y guárdalas. Fíjate en las **comillas**
+alrededor de la dirección:
+
+```bash
+curl -s "https://jsonplaceholder.typicode.com/posts?userId=1" -o respuestas/filtro.json
+cat respuestas/filtro.json
+```
+
+✔️ Debe mostrar una lista `[ ... ]` donde **todas** las publicaciones dicen `"userId": 1`.
+
+**2. Manda un header propio** con tu usuario de GitHub. Cambia `TU-USUARIO` por el
+tuyo, **exactamente** como aparece en tu perfil:
+
+```bash
+curl -s https://postman-echo.com/headers -H "X-Alumno: TU-USUARIO" -o respuestas/headers.json
+cat respuestas/headers.json
+```
+
+✔️ Dentro de la respuesta debe aparecer `"x-alumno": "tu-usuario"`. Postman Echo
+escribe el nombre del header en minúsculas; es normal.
+
+**3. Prueba sin guardar** varios parámetros a la vez:
+
+```bash
+curl -s "https://postman-echo.com/get?nombre=TuNombre&grupo=IRIC911"
+```
+
+✔️ En `"args"` aparecen `nombre` y `grupo` con los valores que mandaste.
+
+**4. Sube tus archivos:**
+
+```bash
+git add .
+git commit -m "Módulo 05: parámetros y headers"
+git push
+```
+
+✔️ **Resultado esperado:** 🌐 en tu repo, la carpeta `respuestas` tiene `filtro.json`
+y `headers.json`.
 
 ## 🔎 Evidencia para el reto final
 

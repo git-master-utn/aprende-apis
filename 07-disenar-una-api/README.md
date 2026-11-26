@@ -57,44 +57,60 @@ flowchart LR
 Diseña la API de un sistema que conozcas: una **biblioteca escolar**, la
 **tienda de la escuela**, el **inventario del laboratorio** o algo tuyo.
 
-1. Crea el archivo `diseno/mi-api.md` dentro de `mi-practica-apis` con esta
-   plantilla y llénala con **tus** recursos:
+**1. 💻 Crea el archivo** (dentro de `~/Downloads/mi-practica-apis`):
 
-   ~~~markdown
-   # API de la biblioteca escolar
+```bash
+cd diseno
+notepad mi-api.md
+```
 
-   Dirección base: `https://api.biblioteca-utn.mx/v1`
+Windows pregunta *"¿Desea crear un archivo nuevo?"*: da clic en **Sí**.
 
-   ## Endpoints
+**2. 📝 Escribe tu diseño.** Copia esta plantilla en el Bloc de notas y cámbiala
+por **tus** recursos. Debe usar **GET, POST, PUT y DELETE** e indicar los
+**códigos de estado**:
 
-   | Método | Ruta | Qué hace | Body | Respuesta correcta | Errores |
-   |---|---|---|---|---|---|
-   | GET | /libros | Lista todos los libros | — | 200 | — |
-   | GET | /libros/{id} | Trae un libro | — | 200 | 404 |
-   | POST | /libros | Registra un libro | JSON del libro | 201 | 400 |
-   | PUT | /libros/{id} | Reemplaza un libro | JSON del libro | 200 | 400, 404 |
-   | DELETE | /libros/{id} | Da de baja un libro | — | 204 | 404 |
-   | GET | /alumnos/{id}/prestamos | Préstamos de un alumno | — | 200 | 404 |
+~~~markdown
+# API de la biblioteca escolar
 
-   ## Ejemplo de un libro
+Dirección base: `https://api.biblioteca-utn.mx/v1`
 
-   ```json
-   {
-     "id": 1,
-     "titulo": "Redes de computadoras",
-     "autor": "Andrew S. Tanenbaum",
-     "disponible": true
-   }
-   ```
-   ~~~
+## Endpoints
 
-2. Revisa que tu diseño cumpla la tabla de reglas de arriba.
-3. Súbelo:
-   ```bash
-   git add .
-   git commit -m "Módulo 07: diseño de mi API"
-   git push
-   ```
+| Método | Ruta | Qué hace | Body | Respuesta correcta | Errores |
+|---|---|---|---|---|---|
+| GET | /libros | Lista todos los libros | — | 200 | — |
+| GET | /libros/{id} | Trae un libro | — | 200 | 404 |
+| POST | /libros | Registra un libro | JSON del libro | 201 | 400 |
+| PUT | /libros/{id} | Reemplaza un libro | JSON del libro | 200 | 400, 404 |
+| DELETE | /libros/{id} | Da de baja un libro | — | 204 | 404 |
+| GET | /alumnos/{id}/prestamos | Préstamos de un alumno | — | 200 | 404 |
+
+## Ejemplo de un libro
+
+```json
+{
+  "id": 1,
+  "titulo": "Redes de computadoras",
+  "autor": "Andrew S. Tanenbaum",
+  "disponible": true
+}
+```
+~~~
+
+Guarda con **Ctrl + S** y cierra el Bloc de notas.
+
+**3. 💻 Revisa que cumpla las reglas** de la tabla de arriba y súbelo:
+
+```bash
+cd ..
+git add diseno/mi-api.md
+git commit -m "Módulo 07: diseño de mi API"
+git push
+```
+
+✔️ **Resultado esperado:** 🌐 en tu repo, al abrir `diseno/mi-api.md` se ve tu
+tabla de endpoints con formato de tabla.
 
 ## 🔎 Evidencia para el reto final
 

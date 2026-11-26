@@ -87,27 +87,38 @@ flowchart TD
 
 ## ✏️ Ejercicio
 
-Dentro de `mi-practica-apis`:
+💻 En Git Bash, dentro de `~/Downloads/mi-practica-apis`.
 
-1. Guarda la respuesta autenticada:
-   ```bash
-   curl -s -u postman:password https://postman-echo.com/basic-auth -o respuestas/basic-auth.json
-   cat respuestas/basic-auth.json
-   ```
-2. Crea un `.env` con una llave de mentira y protégelo:
-   ```bash
-   echo "API_KEY=esta-llave-es-de-practica" > .env
-   echo ".env" >> .gitignore
-   git status
-   ```
-   En `git status` debe aparecer `.gitignore`, pero **no** `.env`.
-3. Sube tus cambios:
-   ```bash
-   git add .
-   git commit -m "Módulo 06: autenticación y .gitignore"
-   git push
-   ```
-4. Revisa en GitHub que `.env` **no** aparezca en tu repo.
+**1. Guarda la respuesta autenticada:**
+
+```bash
+curl -s -u postman:password https://postman-echo.com/basic-auth -o respuestas/basic-auth.json
+cat respuestas/basic-auth.json
+```
+
+✔️ Debe mostrar `{"authenticated":true}`.
+
+**2. Crea un `.env` con una llave de mentira y protégelo:**
+
+```bash
+echo "API_KEY=esta-llave-es-de-practica" > .env
+echo ".env" >> .gitignore
+git status
+```
+
+✔️ En `git status` debe aparecer `.gitignore` (en rojo), pero **no** `.env`. Si
+aparece `.env`, no sigas: revisa con `cat .gitignore` que diga `.env`.
+
+**3. Sube tus cambios:**
+
+```bash
+git add .
+git commit -m "Módulo 06: autenticación y .gitignore"
+git push
+```
+
+✔️ **Resultado esperado:** 🌐 en tu repo aparecen `.gitignore` y
+`respuestas/basic-auth.json`, y **no** aparece ningún archivo `.env`.
 
 ## 🔎 Evidencia para el reto final
 

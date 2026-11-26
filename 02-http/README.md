@@ -6,23 +6,42 @@
 
 ## Paso 0 · Prepara tu repositorio de práctica
 
-Todos los ejercicios del curso se guardan aquí. El robot lo revisa al final.
+Todos los ejercicios del curso se guardan aquí y el robot lo revisa. Hazlo **una sola vez**.
 
-1. En GitHub, con **tu** cuenta: **+** → **New repository** → nombre **exactamente**
-   `mi-practica-apis` → **Public** → marca **Add a README file** → **Create repository**.
-2. En Git Bash, clónalo y crea sus carpetas (cambia `TU-USUARIO`):
+**1. 🌐 Crea el repo en GitHub** (con **tu** cuenta iniciada):
+
+1. Clic en el **+** de arriba a la derecha → **New repository**.
+2. **Repository name:** escribe **exactamente** `mi-practica-apis`.
+3. Deja marcado **Public**.
+4. Marca la casilla **Add a README file**.
+5. Clic en el botón verde **Create repository**.
+
+**2. 💻 Descárgalo a tu computadora.** Abre **Git Bash** (menú Inicio → escribe
+*Git Bash* → Enter) y escribe estos comandos uno por uno, presionando **Enter**
+después de cada uno. Cambia `TU-USUARIO` por tu usuario de GitHub:
 
 ```bash
 cd ~/Downloads
 git clone https://github.com/TU-USUARIO/mi-practica-apis.git
 cd mi-practica-apis
 mkdir respuestas datos diseno codigo
+ls
 ```
 
+✔️ **Resultado esperado:** `ls` muestra `codigo/  datos/  diseno/  README.md  respuestas/`,
+y la línea donde escribes termina en `~/Downloads/mi-practica-apis (main)`.
+
 > [!IMPORTANT]
-> **Todos** los comandos del curso se corren **dentro** de la carpeta
-> `mi-practica-apis`. Arriba de la línea donde escribes debe decir
-> `~/Downloads/mi-practica-apis (main)`.
+> **Todos** los comandos del curso se escriben **dentro** de esta carpeta. Si
+> cierras Git Bash, al abrirlo otra vez escribe primero:
+>
+> ```bash
+> cd ~/Downloads/mi-practica-apis
+> ```
+
+> [!NOTE]
+> Git no sube carpetas vacías: tus carpetas van a aparecer en GitHub cuando ya
+> tengan archivos adentro.
 
 ## ¿Qué es HTTP?
 
@@ -116,24 +135,40 @@ cat respuestas/get-post.json
 
 ## ✏️ Ejercicio
 
-Dentro de tu carpeta `mi-practica-apis`:
+💻 En Git Bash, dentro de `~/Downloads/mi-practica-apis`:
 
-1. Guarda la publicación 1:
-   ```bash
-   curl -s https://jsonplaceholder.typicode.com/posts/1 -o respuestas/get-post.json
-   ```
-2. Provoca un `404` y guarda la respuesta **con sus headers**:
-   ```bash
-   curl -s -i https://jsonplaceholder.typicode.com/posts/999999 -o respuestas/404.txt
-   cat respuestas/404.txt
-   ```
-   La primera línea debe decir `HTTP/2 404` (o `HTTP/1.1 404`).
-3. Sube tus archivos:
-   ```bash
-   git add .
-   git commit -m "Módulo 02: mis primeras peticiones HTTP"
-   git push
-   ```
+**1. Guarda la publicación 1:**
+
+```bash
+curl -s https://jsonplaceholder.typicode.com/posts/1 -o respuestas/get-post.json
+cat respuestas/get-post.json
+```
+
+✔️ Debe mostrar una publicación con `"userId": 1`, `"id": 1`, `"title"` y `"body"`.
+
+**2. Provoca un `404` y guarda la respuesta con sus headers:**
+
+```bash
+curl -s -i https://jsonplaceholder.typicode.com/posts/999999 -o respuestas/404.txt
+cat respuestas/404.txt
+```
+
+✔️ La primera línea debe decir `HTTP/2 404` (o `HTTP/1.1 404 Not Found`).
+
+**3. Sube tus archivos:**
+
+```bash
+git add .
+git commit -m "Módulo 02: mis primeras peticiones HTTP"
+git push
+```
+
+La primera vez se abre una ventana para iniciar sesión: elige **Sign in with
+your browser**, entra con **tu** cuenta y da clic en **Authorize**.
+
+✔️ **Resultado esperado:** Git Bash termina con una línea parecida a `main -> main`,
+y 🌐 en `github.com/TU-USUARIO/mi-practica-apis` aparece la carpeta `respuestas`
+con tus dos archivos.
 
 ## 🔎 Evidencia para el reto final
 

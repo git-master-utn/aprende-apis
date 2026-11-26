@@ -16,70 +16,125 @@ flowchart LR
 
 ## Opción A · Python
 
-Necesitas tener [Python](https://www.python.org/downloads/) instalado. En Windows,
-al instalarlo marca **Add Python to PATH**.
+**1. Instala Python** desde <https://www.python.org/downloads/>. En la primera
+pantalla del instalador marca la casilla **Add python.exe to PATH** y luego
+**Install Now**. Al terminar, **cierra Git Bash y ábrelo otra vez**.
 
-1. Instala la librería `requests`:
-   ```bash
-   pip install requests
-   ```
-2. Crea `codigo/consumir_api.py` dentro de `mi-practica-apis`:
+**2. 💻 Comprueba que quedó:**
 
-   ```python
-   import requests
+```bash
+py --version
+```
 
-   URL = "https://jsonplaceholder.typicode.com"
+✔️ Debe responder algo como `Python 3.13.0`. Si dice `command not found`, prueba
+con `python --version`. En los siguientes pasos usa el que te haya funcionado
+(`py` o `python`).
 
-   # GET: traer las publicaciones del usuario 1
-   respuesta = requests.get(f"{URL}/posts", params={"userId": 1})
-   print("Código:", respuesta.status_code)
+**3. 💻 Instala la librería `requests`:**
 
-   publicaciones = respuesta.json()
-   print("Publicaciones del usuario 1:", len(publicaciones))
-   for p in publicaciones[:3]:
-       print("-", p["title"])
+```bash
+py -m pip install requests
+```
 
-   # POST: crear una publicación
-   nueva = {"title": "Desde Python", "body": "Mi primer POST con código", "userId": 1}
-   creada = requests.post(f"{URL}/posts", json=nueva)
-   print("Código:", creada.status_code, "| id asignado:", creada.json()["id"])
-   ```
+✔️ Termina con `Successfully installed requests...` (o `Requirement already satisfied`).
 
-3. Ejecútalo:
-   ```bash
-   python codigo/consumir_api.py
-   ```
+**4. 💻 Crea el archivo del programa** (dentro de `~/Downloads/mi-practica-apis`):
+
+```bash
+cd codigo
+notepad consumir_api.py
+```
+
+Windows pregunta *"¿Desea crear un archivo nuevo?"*: da clic en **Sí**.
+
+**5. 📝 Pega este código** en el Bloc de notas, guarda con **Ctrl + S** y ciérralo:
+
+```python
+import requests
+
+URL = "https://jsonplaceholder.typicode.com"
+
+# GET: traer las publicaciones del usuario 1
+respuesta = requests.get(f"{URL}/posts", params={"userId": 1})
+print("Código:", respuesta.status_code)
+
+publicaciones = respuesta.json()
+print("Publicaciones del usuario 1:", len(publicaciones))
+for p in publicaciones[:3]:
+    print("-", p["title"])
+
+# POST: crear una publicación
+nueva = {"title": "Desde Python", "body": "Mi primer POST con código", "userId": 1}
+creada = requests.post(f"{URL}/posts", json=nueva)
+print("Código:", creada.status_code, "| id asignado:", creada.json()["id"])
+```
+
+**6. 💻 Ejecútalo:**
+
+```bash
+cd ..
+py codigo/consumir_api.py
+```
+
+✔️ **Resultado esperado:**
+
+```text
+Código: 200
+Publicaciones del usuario 1: 10
+- sunt aut facere repellat provident ...
+- qui est esse
+- ea molestias quasi exercitationem ...
+Código: 201 | id asignado: 101
+```
 
 ## Opción B · JavaScript en el navegador
 
 No necesitas instalar nada.
 
-1. Abre tu navegador, presiona **F12** y entra a la pestaña **Console**.
-2. Pega este código y presiona Enter:
+**1. 🌐 Abre la consola:** en Chrome o Edge entra a <https://jsonplaceholder.typicode.com>,
+presiona **F12** y da clic en la pestaña **Console**.
 
-   ```javascript
-   const URL = "https://jsonplaceholder.typicode.com";
+**2. Pega este código** y presiona **Enter**:
 
-   // GET: traer las publicaciones del usuario 1
-   const respuesta = await fetch(`${URL}/posts?userId=1`);
-   console.log("Código:", respuesta.status);
-   const publicaciones = await respuesta.json();
-   console.log("Publicaciones del usuario 1:", publicaciones.length);
+```javascript
+const URL = "https://jsonplaceholder.typicode.com";
 
-   // POST: crear una publicación
-   const creada = await fetch(`${URL}/posts`, {
-     method: "POST",
-     headers: { "Content-Type": "application/json" },
-     body: JSON.stringify({ title: "Desde JavaScript", body: "Mi primer POST con código", userId: 1 })
-   });
-   console.log("Código:", creada.status, "| id asignado:", (await creada.json()).id);
-   ```
+// GET: traer las publicaciones del usuario 1
+const respuesta = await fetch(`${URL}/posts?userId=1`);
+console.log("Código:", respuesta.status);
+const publicaciones = await respuesta.json();
+console.log("Publicaciones del usuario 1:", publicaciones.length);
 
-3. Guarda ese mismo código en `codigo/consumir_api.js` dentro de `mi-practica-apis`.
+// POST: crear una publicación
+const creada = await fetch(`${URL}/posts`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Desde JavaScript", body: "Mi primer POST con código", userId: 1 })
+});
+console.log("Código:", creada.status, "| id asignado:", (await creada.json()).id);
+```
 
 > [!NOTE]
 > Si el navegador te pide escribir `allow pasting` antes de pegar código en la
-> consola, escríbelo: es una protección para que nadie te engañe con código malicioso.
+> consola, escríbelo y presiona Enter: es una protección para que nadie te
+> engañe con código malicioso. Luego pega el código otra vez.
+
+✔️ Debe mostrar `Código: 200`, `Publicaciones del usuario 1: 10` y
+`Código: 201 | id asignado: 101`.
+
+**3. 💻 Guarda ese mismo código en tu repo** (dentro de `~/Downloads/mi-practica-apis`):
+
+```bash
+cd codigo
+notepad consumir_api.js
+```
+
+Da clic en **Sí** para crear el archivo, 📝 pega el mismo código, guarda con
+**Ctrl + S**, cierra el Bloc de notas y regresa:
+
+```bash
+cd ..
+```
 
 ## Lo que cambia y lo que no
 
@@ -95,14 +150,19 @@ curso son los módulos 02 a 07.
 
 ## ✏️ Ejercicio
 
-1. Elige Python o JavaScript y corre el ejemplo.
+1. Elige Python o JavaScript y corre el ejemplo como dice arriba.
 2. Modifícalo para que también traiga **un usuario** (`/users/1`) e imprima su `name`.
-3. Guarda tu código en `codigo/` (`consumir_api.py` o `consumir_api.js`) y súbelo:
+   Pista para Python: `requests.get(f"{URL}/users/1").json()["name"]`.
+3. 💻 Súbelo:
+
    ```bash
-   git add .
+   git add codigo
    git commit -m "Módulo 08: consumir una API con código"
    git push
    ```
+
+✔️ **Resultado esperado:** 🌐 en tu repo aparece la carpeta `codigo` con
+`consumir_api.py` o `consumir_api.js`.
 
 ## ¿Qué sigue?
 
