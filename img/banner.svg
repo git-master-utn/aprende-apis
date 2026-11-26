@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1426"/>
+      <stop offset="1" stop-color="#123049"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="20">
+    <rect x="680" y="56" width="470" height="212" rx="16" fill="#0f1d33" stroke="#2f81f7" stroke-width="3"/>
+    <circle cx="708" cy="82" r="7" fill="#e5534b"/><circle cx="730" cy="82" r="7" fill="#d29922"/><circle cx="752" cy="82" r="7" fill="#3fb950"/>
+    <text x="704" y="124" fill="#79c0ff">$</text>
+    <text x="726" y="124" fill="#e6edf3">curl -i /api/alumnos/1</text>
+    <text x="704" y="160" fill="#3fb950" font-weight="700">HTTP/2 200 OK</text>
+    <text x="704" y="192" fill="#8b949e">{</text>
+    <text x="728" y="218" fill="#e6edf3">"nombre": "Ana", "id": 1</text>
+    <text x="704" y="244" fill="#8b949e">}</text>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="70" y="135" font-size="62" font-weight="700" fill="#ffffff">Aprende APIs</text>
+    <text x="72" y="190" font-size="28" fill="#a8c4e0">Entiende cómo platican los programas</text>
+    <rect x="70" y="222" width="250" height="44" rx="22" fill="#2f81f7"/>
+    <text x="195" y="252" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">8 módulos + reto final</text>
+  </g>
+</svg>
